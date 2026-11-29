@@ -1,5 +1,7 @@
 # Xmas Card Builder
 
+**Live app:** [Open Xmas Card Builder](https://pkoch73.github.io/xmas-card-builder/)
+
 A private, browser-based photo mosaic editor for printed postcards. Inspired by an
 edge-to-edge landscape collage: three rows of varied rectangular photos, without
 text or decorative borders. There are no accounts, uploads, or backend services.
