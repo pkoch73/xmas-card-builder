@@ -28,12 +28,12 @@
             <section>
               <h2><span>02</span> Find your arrangement</h2>
               <div id="layouts" class="layout-options" role="group" aria-label="Mosaic layouts"></div>
-              <p class="hint">Drag a filled tile onto another to swap. Or select a tile and use the move buttons.</p>
+              <p class="hint">Select a tile, then edit directly on the grid. Use Swap to exchange photos or drag an unselected photo onto another.</p>
             </section>
             <section>
               <h2><span>03</span> Set up for print</h2>
               <label for="size-preset">Postcard size</label>
-              <select id="size-preset"><option value="150,100">Classic · 150 × 100 mm</option><option value="148,105">A6 · 148 × 105 mm</option><option value="custom">Custom size</option></select>
+              <select id="size-preset"><option value="150,100">Classic · 150 × 100 mm</option><option value="148,105">A6 · 148 × 105 mm</option><option value="178,127">Large postcard · 178 × 127 mm</option><option value="custom">Custom size</option></select>
               <div class="field-row"><label>Width (mm)<input id="width" type="number" min="50" max="300" step="0.1" value="150"></label><label>Height (mm)<input id="height" type="number" min="50" max="300" step="0.1" value="100"></label></div>
               <button id="rotate" class="subtle">↻ Switch orientation</button>
               <label for="bleed">Bleed on each edge (mm)</label>
@@ -43,10 +43,20 @@
           </aside>
           <div class="studio">
             <div class="preview-header"><h2>Your postcard</h2><span id="orientation-label">LANDSCAPE</span></div>
-            <div class="preview-stage"><div id="postcard" aria-label="Postcard preview"></div></div>
+            <div class="preview-stage">
+              <p id="grid-hint" class="grid-hint">Select a tile to resize it or adjust its photo crop.</p>
+              <div id="grid-tools" class="grid-tools" role="group" aria-label="On-grid photo tools"></div>
+              <div id="postcard" aria-label="Postcard preview"></div>
+            </div>
             <div class="preview-footer"><span id="print-summary"></span><span>Edge-to-edge · no borders</span></div>
             <section class="crop-panel panel" aria-label="Photo adjustments">
-              <div class="crop-heading"><div><h2 id="selection-title">Make it yours</h2><p id="selection-hint" class="hint">Select a photo tile to adjust its crop. Click a library photo to replace the selected tile.</p></div><button id="reset-crop" class="subtle" disabled>Reset crop</button></div>
+              <div class="crop-heading"><div><h2 id="selection-title">Make it yours</h2><p id="selection-hint" class="hint">Select a tile to resize it or adjust its photo crop. Click a library photo to replace the selected tile.</p></div><button id="reset-crop" class="subtle" disabled>Reset crop</button></div>
+              <div class="cell-size-fields">
+                <label>Cell width <output id="cell-width-value" for="cell-width">100%</output><input id="cell-width" type="range" min="0.4" max="3" step="0.01" value="1" disabled></label>
+                <label>Row height <output id="row-height-value" for="row-height">100%</output><input id="row-height" type="range" min="0.5" max="2" step="0.01" value="1" disabled></label>
+              </div>
+              <p class="hint">Size weights relative to this layout's defaults. Width redistributes space in the row; height changes the entire row. Photos crop to fill, with no gaps.</p>
+              <button id="reset-cell-sizes" class="subtle">Reset layout sizes</button>
               <div class="crop-fields"><label>Zoom <input id="zoom" type="range" min="1" max="3" step="0.01" value="1" disabled></label><label>Horizontal position <input id="position-x" type="range" min="0" max="1" step="0.01" value="0.5" disabled></label><label>Vertical position <input id="position-y" type="range" min="0" max="1" step="0.01" value="0.5" disabled></label></div>
               <div class="move-buttons"><button id="move-back" class="subtle" disabled>← Move earlier</button><button id="move-forward" class="subtle" disabled>Move later →</button><button id="remove-photo" class="subtle" disabled>Clear tile</button></div>
             </section>

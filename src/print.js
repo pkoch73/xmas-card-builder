@@ -3,6 +3,7 @@ export const layouts = [
   { id: 'story', name: 'Year in pictures', rows: [[1.2, 0.8, 1], [0.8, 1.4, 0.8], [1.1, 0.9, 1]] },
   { id: 'six', name: 'Six favorites', rows: [[1.3, 0.7], [0.8, 1.2], [1.1, 0.9]] },
   { id: 'twelve', name: 'A dozen moments', rows: [[1, 1.3, 0.7, 1], [1.2, 0.8, 1.2, 0.8], [0.8, 1.2, 0.8, 1.2]] },
+  { id: 'sixteen', name: 'Christmas mosaic', rows: [[1, 1, 1, 1.1, 1, 0.9], [1.1, 0.9, 1.1, 1, 1.9], [1.2, 1.2, 1.2, 1.2, 1.2]] },
 ];
 
 export function printSize(width, height, bleed = 0) {
@@ -16,9 +17,13 @@ export function printSize(width, height, bleed = 0) {
 // Round shared boundaries, not individual cell widths, to avoid export seams.
 export function cellsFor(layout, width, height) {
   const cells = [];
+  const rowHeights = layout.rowHeights ?? layout.rows.map(() => 1);
+  const totalHeight = rowHeights.reduce((sum, weight) => sum + weight, 0);
+  let usedHeight = 0;
   layout.rows.forEach((row, rowIndex) => {
-    const top = Math.round(rowIndex / layout.rows.length * height);
-    const bottom = Math.round((rowIndex + 1) / layout.rows.length * height);
+    const top = Math.round(usedHeight / totalHeight * height);
+    usedHeight += rowHeights[rowIndex];
+    const bottom = Math.round(usedHeight / totalHeight * height);
     const total = row.reduce((sum, weight) => sum + weight, 0);
     let used = 0;
     row.forEach((weight) => {
@@ -36,6 +41,28 @@ export function cropFor(imageWidth, imageHeight, cell, crop) {
   const width = cell.width / scale;
   const height = cell.height / scale;
   return { x: (imageWidth - width) * crop.x, y: (imageHeight - height) * crop.y, width, height };
+}
+
+export async function drawPrintPhoto(context, file, cell, crop) {
+  // Decode the original bytes: WebKit can draw a visible HTMLImageElement as transparent.
+  const bitmap = await createImageBitmap(file);
+  try {
+    const source = cropFor(bitmap.width, bitmap.height, cell, crop);
+    context.drawImage(bitmap, source.x, source.y, source.width, source.height, cell.x, cell.y, cell.width, cell.height);
+  } finally {
+    bitmap.close();
+  }
+}
+
+export function resizeBoundary(weights, index, delta, bounds) {
+  const total = weights[index] + weights[index + 1];
+  const lower = Math.max(bounds[index][0], total - bounds[index + 1][1]);
+  const upper = Math.min(bounds[index][1], total - bounds[index + 1][0]);
+  const first = Math.min(upper, Math.max(lower, weights[index] + delta));
+  const result = [...weights];
+  result[index] = first;
+  result[index + 1] = total - first;
+  return result;
 }
 
 function crc32(bytes) {
