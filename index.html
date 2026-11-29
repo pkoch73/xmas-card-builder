@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="Create a photo mosaic postcard in your browser. Your photos stay on your device.">
+    <title>Xmas Card Builder</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✳</span> xmas<span>card builder</span></a>
+        <span class="privacy"><span aria-hidden="true">●</span> Your photos stay on this device</span>
+      </header>
+      <main>
+        <div class="intro"><p class="eyebrow">GOOD MEMORIES. REAL MAIL.</p><h1>A little year in pictures.</h1><p>Turn your favorite moments into a postcard worth keeping.</p></div>
+        <div class="workspace">
+          <aside class="settings panel" aria-label="Postcard settings">
+            <section>
+              <h2><span>01</span> Add your photos</h2>
+              <p class="hint">JPEG, PNG or WebP. Select a few favorites to get started.</p>
+              <button id="choose-photos" class="upload-button" type="button">+ Choose photos</button>
+              <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+              <p id="photo-count" class="small">No photos yet</p>
+              <div id="photo-library" class="photo-library" aria-label="Uploaded photos"></div>
+            </section>
+            <section>
+              <h2><span>02</span> Find your arrangement</h2>
+              <div id="layouts" class="layout-options" role="group" aria-label="Mosaic layouts"></div>
+              <p class="hint">Drag a filled tile onto another to swap. Or select a tile and use the move buttons.</p>
+            </section>
+            <section>
+              <h2><span>03</span> Set up for print</h2>
+              <label for="size-preset">Postcard size</label>
+              <select id="size-preset"><option value="150,100">Classic · 150 × 100 mm</option><option value="148,105">A6 · 148 × 105 mm</option><option value="custom">Custom size</option></select>
+              <div class="field-row"><label>Width (mm)<input id="width" type="number" min="50" max="300" step="0.1" value="150"></label><label>Height (mm)<input id="height" type="number" min="50" max="300" step="0.1" value="100"></label></div>
+              <button id="rotate" class="subtle">↻ Switch orientation</button>
+              <label for="bleed">Bleed on each edge (mm)</label>
+              <input id="bleed" type="number" min="0" max="10" step="0.1" value="0">
+              <p class="hint">No printer selected? Start with zero bleed, then check their exact specifications.</p>
+            </section>
+          </aside>
+          <div class="studio">
+            <div class="preview-header"><h2>Your postcard</h2><span id="orientation-label">LANDSCAPE</span></div>
+            <div class="preview-stage"><div id="postcard" aria-label="Postcard preview"></div></div>
+            <div class="preview-footer"><span id="print-summary"></span><span>Edge-to-edge · no borders</span></div>
+            <section class="crop-panel panel" aria-label="Photo adjustments">
+              <div class="crop-heading"><div><h2 id="selection-title">Make it yours</h2><p id="selection-hint" class="hint">Select a photo tile to adjust its crop. Click a library photo to replace the selected tile.</p></div><button id="reset-crop" class="subtle" disabled>Reset crop</button></div>
+              <div class="crop-fields"><label>Zoom <input id="zoom" type="range" min="1" max="3" step="0.01" value="1" disabled></label><label>Horizontal position <input id="position-x" type="range" min="0" max="1" step="0.01" value="0.5" disabled></label><label>Vertical position <input id="position-y" type="range" min="0" max="1" step="0.01" value="0.5" disabled></label></div>
+              <div class="move-buttons"><button id="move-back" class="subtle" disabled>← Move earlier</button><button id="move-forward" class="subtle" disabled>Move later →</button><button id="remove-photo" class="subtle" disabled>Clear tile</button></div>
+            </section>
+            <section class="export-panel panel">
+              <div><h2>Ready for the mailbox?</h2><p id="export-summary" class="hint"></p></div>
+              <button id="export" class="primary" disabled>Download print PNG <span aria-hidden="true">↓</span></button>
+              <div id="warnings" class="warnings"></div>
+              <p class="small">300 DPI · RGB PNG · No photos uploaded. Keep this tab open: your work is not saved after a refresh.</p>
+            </section>
+            <p id="status" role="status" aria-live="polite"></p>
+            <p id="error" role="alert"></p>
+          </div>
+        </div>
+      </main>
+      <footer>Made for the moments between the big moments. <span>Photos → postcard → someone's fridge.</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
